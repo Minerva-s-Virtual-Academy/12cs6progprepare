@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Level Computer Science: Working with Numbers & Math Library</title>
+</head>
+<body style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333333; max-width: 1100px; margin: auto; padding: 20px; background-color: #fcfcfc;">
+
+<header style="border-bottom: 3px solid #007BA6; padding-bottom: 15px; margin-bottom: 30px;">
+    <h1 style="color: #007BA6; margin-bottom: 5px; font-size: 2em;">Mathematical Tools: Rounding, Truncation, and Randomisation</h1>
+    <p style="color: #00796B; font-weight: bold; font-style: italic; margin-top: 5px;">Instruction: Complete each core concept section, review the code models, and write your code solutions in the sandbox widgets below. (Estimated Time: 50 minutes)</p>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px;">
+    
+    <nav style="flex: 1; min-width: 250px; max-width: 280px; position: sticky; top: 10px;" aria-label="Topic Navigation">
+        <div style="border: 1px solid #007BA6; border-radius: 6px; overflow: hidden; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+            <div style="background-color: #007BA6; color: white; padding: 12px; text-align: center; font-weight: bold;">Progress Tracker</div>
+            <a href="#video-resource" style="color: #0056B3; display: block; padding: 12px; border-bottom: 1px solid #eee; text-decoration: none; font-weight: 500;">📺 Video Masterclass</a>
+            <a href="#topic1" style="color: #0056B3; display: block; padding: 12px; border-bottom: 1px solid #eee; text-decoration: none; font-weight: 500;">1. Rounding and Truncation</a>
+            <a href="#topic2" style="color: #0056B3; display: block; padding: 12px; border-bottom: 1px solid #eee; text-decoration: none; font-weight: 500;">2. The Math Library Modulo</a>
+            <a href="#topic3" style="color: #0056B3; display: block; padding: 12px; border-bottom: 1px solid #eee; text-decoration: none; font-weight: 500;">3. Generating Random Values</a>
+            <a href="#exam-practice" style="color: #0056B3; display: block; padding: 12px; border-bottom: 1px solid #eee; text-decoration: none; font-weight: 500;">📝 Exam Practice Question</a>
+            <a href="#further-reading" style="color: #0056B3; display: block; padding: 12px; text-decoration: none; font-weight: 500;">🔗 Further Readings</a>
+        </div>
+    </nav>
+
+    <main style="flex: 3; min-width: 320px;">
+        
+        <section id="video-resource" style="margin-bottom: 40px; background: #white; border: 1px solid #ddd; border-radius: 6px; padding: 15px;">
+            <h2 style="color: #007BA6; margin-top: 0; font-size: 1.4em;">📺 Video Masterclass: Number Handling Operations</h2>
+            <p style="margin-bottom: 15px;">Watch this short visual review describing standard mathematical subprograms before attempting the programming milestones.</p>
+            <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000; border-radius: 4px;">
+                <iframe src="https://www.youtube.com/embed/cFu3d6O1JR4" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Mathematical operations tutorial video"></iframe>
+            </div>
+        </section>
+
+        <section id="topic1" style="margin-bottom: 50px; scroll-margin-top: 20px;">
+            <div style="background: #007BA6; color: white; padding: 12px 15px; border-radius: 6px 6px 0 0; font-weight: bold; font-size: 1.2em;">
+                1. Rounding vs Truncation (Chopping Numbers)
+            </div>
+            <div style="border: 1px solid #007BA6; border-top: none; padding: 20px; background: white; border-radius: 0 0 6px 6px;">
+                <p>When working with decimal values (known as <strong style="color: #C62828;">floats</strong>), we often need to strip away excess decimal places. We do this in two completely distinct ways:</p>
+                
+                <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.7;">
+                    <li><strong>Rounding:</strong> Moves a fractional number to the closest whole value. For instance, <code style="font-family: monospace;">round(4.6)</code> moves up to <code style="font-family: monospace;">5</code>, while <code style="font-family: monospace;">round(4.2)</code> drops down to <code style="font-family: monospace;">4</code>.</li>
+                    <li><strong>Truncation:</strong> Completely ignores mathematical rounding logic. It simply chops off the entire decimal sequence entirely, leaving only the primary integer section. For example, truncating <code style="font-family: monospace;">4.99</code> leaves precisely <code style="font-family: monospace;">4</code>.</li>
+                </ul>
+
+                <h3 style="color: #00796B; margin-bottom: 5px; font-size: 1.1em;">Standard Syntax Models:</h3>
+                <pre style="background: #f4f4f4; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.95em; border-left: 4px solid #00796B; overflow-x: auto;">
+import math
+
+# 1. Rounding to specific decimal spaces:
+pi_value = 3.14159
+short_pi = round(pi_value, 2)  # Yields 3.14
+
+# 2. Cutting away fractions entirely (Truncation):
+clean_int = math.trunc(9.95)   # Yields 9</pre>
+
+                <div style="margin-top: 25px; background: #f9f9f9; border: 1px dashed #007BA6; padding: 15px; border-radius: 6px;">
+                    <span style="color: #007BA6; font-weight: bold; font-size: 1.05em;">🛠️ Challenge 1: The Sensor Clean-up Tool</span>
+                    <p style="margin: 5px 0 15px 0; font-size: 0.95em;">An environmental data system reads a temperature value of <code style="font-family: monospace;">23.7842</code>. Write a short script that imports the required library, processes this reading into two new outcomes, and prints them out:
+                    <br>1. Round the reading to exactly <strong style="color: #C62828;">1 decimal place</strong> and store it in a variable called <code style="font-family: monospace; font-weight: bold;">approx_temp</code>.
+                    <br>2. Truncate the reading to clear the decimals completely and store it in a variable called <code style="font-family: monospace; font-weight: bold;">flat_temp</code>.</p>
+                    
+                    <textarea id="editor1" rows="7" style="width: 100%; font-family: monospace; font-size: 14px; background: #1e1e1e; color: #d4d4d4; padding: 10px; border-radius: 4px; box-sizing: border-box; outline: none; resize: vertical;" spellcheck="false">
+import math
+reading = 23.7842
+
+# Write your rounding logic, truncation logic, and print commands below:
+</textarea>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button onclick="checkProblem1()" style="background: #00796B; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">Verify Challenge 1</button>
+                    </div>
+                    <div id="fb1" style="margin-top: 10px; font-size: 0.95em; padding: 10px; border-radius: 4px; display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="topic2" style="margin-bottom: 50px; scroll-margin-top: 20px;">
+            <div style="background: #007BA6; color: white; padding: 12px 15px; border-radius: 6px 6px 0 0; font-weight: bold; font-size: 1.2em;">
+                2. Explicit Int Bound Scaling: Ceiling and Floor
+            </div>
+            <div style="border: 1px solid #007BA6; border-top: none; padding: 20px; background: white; border-radius: 0 0 6px 6px;">
+                <p>Sometimes your algorithms need absolute control over boundary jumps. The standard <code style="font-family: monospace;">math</code> library contains two directional boundary tools to force an integer direction:</p>
+                
+                <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.7;">
+                    <li><strong><code style="font-family: monospace;">math.ceil(x)</code> (Ceiling):</strong> Always pushes the float up to the next highest integer value, no matter how small the decimal part is. For example, <code style="font-family: monospace;">math.ceil(11.02)</code> steps straight up to <code style="font-family: monospace;">12</code>.</li>
+                    <li><strong><code style="font-family: monospace;">math.floor(x)</code> (Floor):</strong> Always pushes the float down to the absolute lowest integer boundary beneath it. For instance, <code style="font-family: monospace;">math.floor(11.98)</code> drops straight down to <code style="font-family: monospace;">11</code>.</li>
+                </ul>
+
+                <h3 style="color: #00796B; margin-bottom: 5px; font-size: 1.1em;">Standard Syntax Models:</h3>
+                <pre style="background: #f4f4f4; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.95em; border-left: 4px solid #00796B; overflow-x: auto;">
+import math
+
+high_bound = math.ceil(5.1)   # Yields 6
+low_bound  = math.floor(5.9)  # Yields 5</pre>
+
+                <div style="margin-top: 25px; background: #f9f9f9; border: 1px dashed #007BA6; padding: 15px; border-radius: 6px;">
+                    <span style="color: #007BA6; font-weight: bold; font-size: 1.05em;">🛠️ Challenge 2: Server Cargo Allocator</span>
+                    <p style="margin: 5px 0 15px 0; font-size: 0.95em;">A set of large server logs are split across dynamic drive sectors. You need to assign whole backup pods to house files. 
+                    <br>Calculate the exact pods needed by dividing <code style="font-family: monospace;">total_files</code> by <code style="font-family: monospace;">pod_capacity</code>. You must use <code style="font-family: monospace;">math.ceil()</code> to ensure even a partial cluster gets a full standalone pod container. Save the output to a variable called <code style="font-family: monospace; font-weight: bold;">pods_needed</code>.</p>
+                    
+                    <textarea id="editor2" rows="6" style="width: 100%; font-family: monospace; font-size: 14px; background: #1e1e1e; color: #d4d4d4; padding: 10px; border-radius: 4px; box-sizing: border-box; outline: none; resize: vertical;" spellcheck="false">
+import math
+total_files = 143
+pod_capacity = 10
+
+# Calculate the precise pods_needed variable below using math.ceil()
+</textarea>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button onclick="checkProblem2()" style="background: #00796B; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">Verify Challenge 2</button>
+                    </div>
+                    <div id="fb2" style="margin-top: 10px; font-size: 0.95em; padding: 10px; border-radius: 4px; display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="topic3" style="margin-bottom: 50px; scroll-margin-top: 20px;">
+            <div style="background: #007BA6; color: white; padding: 12px 15px; border-radius: 6px 6px 0 0; font-weight: bold; font-size: 1.2em;">
+                3. Algorithmic Randomisation
+            </div>
+            <div style="border: 1px solid #007BA6; border-top: none; padding: 20px; background: white; border-radius: 0 0 6px 6px;">
+                <p>When generating dynamic tasks like verification digits, security keys, or gaming coordinates, we leverage the built-in <code style="font-family: monospace;">random</code> library module.</p>
+                
+                <ul style="margin: 10px 0; padding-left: 20px; line-height: 1.7;">
+                    <li><strong><code style="font-family: monospace;">random.randint(lower, upper)</code>:</strong> Selects a whole, random whole number (integer) inside the span parameters. <strong style="color: #C62828;">Crucial Exam Note:</strong> Both the lower and upper bounds are inclusive!</li>
+                </ul>
+
+                <h3 style="color: #00796B; margin-bottom: 5px; font-size: 1.1em;">Standard Syntax Models:</h3>
+                <pre style="background: #f4f4f4; padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.95em; border-left: 4px solid #00796B; overflow-x: auto;">
+import random
+
+# Generate a random integer anywhere between 1 and 100 inclusive:
+dice_roll = random.randint(1, 100)</pre>
+
+                <div style="margin-top: 25px; background: #f9f9f9; border: 1px dashed #007BA6; padding: 15px; border-radius: 6px;">
+                    <span style="color: #007BA6; font-weight: bold; font-size: 1.05em;">🛠️ Challenge 3: Security Passkey Generator</span>
+                    <p style="margin: 5px 0 15px 0; font-size: 0.95em;">Write a script that creates an automated passkey variable. Import the correct library, generate a random whole number from <strong style="color: #C62828;">1000 to 9999 inclusive</strong>, and assign it to a tracking container named <code style="font-family: monospace; font-weight: bold;">secure_pin</code>.</p>
+                    
+                    <textarea id="editor3" rows="5" style="width: 100%; font-family: monospace; font-size: 14px; background: #1e1e1e; color: #d4d4d4; padding: 10px; border-radius: 4px; box-sizing: border-box; outline: none; resize: vertical;" spellcheck="false">
+# Import the module and generate the inclusive secure_pin integer variable below
+</textarea>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button onclick="checkProblem3()" style="background: #00796B; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">Verify Challenge 3</button>
+                    </div>
+                    <div id="fb3" style="margin-top: 10px; font-size: 0.95em; padding: 10px; border-radius: 4px; display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exam-practice" style="margin-bottom: 50px; scroll-margin-top: 20px;">
+            <div style="background: #C62828; color: white; padding: 12px 15px; border-radius: 6px 6px 0 0; font-weight: bold; font-size: 1.2em;">
+                📝 International A-Level Exam Target Task
+            </div>
+            <div style="border: 1px solid #C62828; border-top: none; padding: 20px; background: white; border-radius: 0 0 6px 6px;">
+                <p style="margin-top: 0;">This task is styled like a real Edexcel Unit 2 Practical Exam problem, using different scenarios to test your problem-solving skills.</p>
+                
+                <div style="background: #fff8f8; border-left: 4px solid #C62828; padding: 15px; margin-bottom: 20px;">
+                    <strong style="color: #C62828;">Scenario Requirements:</strong>
+                    <p style="margin: 5px 0 0 0; font-size: 0.95em; line-height: 1.6;">
+                        A regional shipping depot packs dynamic load crates. You are building an entry module:
+                        <br>1. Accept an raw decimal container reading via code input (provided below as variable <code style="font-family: monospace;">raw_weight</code>).
+                        <br>2. Use <code style="font-family: monospace;">math.floor()</code> on the <code style="font-family: monospace;">raw_weight</code> value to get the baseline value and save it as <code style="font-family: monospace;">base_val</code>.
+                        <br>3. Generate a variable called <code style="font-family: monospace;">checksum_modifier</code> holding a random inclusive whole integer from <code style="font-family: monospace;">5 to 15</code>.
+                        <br>4. Add <code style="font-family: monospace;">base_val</code> and <code style="font-family: monospace;">checksum_modifier</code> together. Save this sum into a tracking variable called <code style="font-family: monospace; font-weight: bold;">final_manifest_id</code>.
+                    </p>
+                </div>
+
+                <div style="background: #f9f9f9; border: 1px dashed #C62828; padding: 15px; border-radius: 6px;">
+                    <span style="color: #C62828; font-weight: bold; font-size: 1.05em;">🛠️ Challenge 4: manifest Code Compilation</span>
+                    
+                    <textarea id="editor4" rows="9" style="width: 100%; font-family: monospace; font-size: 14px; background: #1e1e1e; color: #d4d4d4; padding: 10px; border-radius: 4px; box-sizing: border-box; outline: none; resize: vertical;" spellcheck="false">
+import math
+import random
+
+raw_weight = 142.87
+
+# Step 1: Use math.floor on raw_weight to define base_val
+# Step 2: Use random tool to create inclusive checksum_modifier (5 to 15)
+# Step 3: Combine them into final_manifest_id
+</textarea>
+                    <div style="text-align: right; margin-top: 10px;">
+                        <button onclick="checkProblem4()" style="background: #C62828; color: white; border: none; padding: 8px 16px; font-weight: bold; border-radius: 4px; cursor: pointer;">Evaluate Exam Submission</button>
+                    </div>
+                    <div id="fb4" style="margin-top: 10px; font-size: 0.95em; padding: 10px; border-radius: 4px; display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="further-reading" style="margin-bottom: 20px;">
+            <h2 style="color: #007BA6; font-size: 1.3em; border-bottom: 2px solid #007BA6; padding-bottom: 5px;">🔗 Further Reading &amp; Syllabus Resource Links</h2>
+            <ul style="padding-left: 20px; line-height: 1.8;">
+                <li><a href="https://docs.python.org/3/library/math.html" target="_blank" style="color: #0056B3; font-weight: bold; text-decoration: underline;">Official Python Math Module Documentation</a> - Full reference list of advanced mathematical methods.</li>
+                <li><a href="https://docs.python.org/3/library/random.html" target="_blank" style="color: #0056B3; font-weight: bold; text-decoration: underline;">Official Python Random Module Documentation</a> - Comprehensive guide on pseudo-random generator configurations.</li>
+            </ul>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    function displayFeedback(targetId, isPass, heading, text) {
+        var element = document.getElementById(targetId);
+        element.style.display = "block";
+        if (isPass) {
+            element.style.background = "#e0f2f1";
+            element.style.border = "1px solid #00796B";
+            element.style.color = "#004D40";
+            element.innerHTML = "<strong>" + heading + "</strong><br>" + text;
+        } else {
+            element.style.background = "#ffebee";
+            element.style.border = "1px solid #C62828";
+            element.style.color = "#B71C1C";
+            element.innerHTML = "<strong>" + heading + "</strong><br>" + text;
+        }
+    }
+
+    function checkProblem1() {
+        var code = document.getElementById('editor1').value;
+        var clean = code.replace(/\s+/g, '');
+        
+        var hasImport = code.includes("import math");
+        var hasRound = clean.includes("approx_temp=round(reading,1)") || clean.includes("approx_temp=round(23.7842,1)");
+        var hasTrunc = clean.includes("flat_temp=math.trunc(reading)") || clean.includes("flat_temp=math.trunc(23.7842)");
+        
+        if (hasImport && hasRound && hasTrunc) {
+            displayFeedback('fb1', true, "🎯 Milestone Complete (UK Standard)!", "Brilliant! Your syntax accurately targetted 'approx_temp' using 1 decimal precision constraint and established a distinct chopped 'flat_temp' sequence.");
+        } else {
+            var hint = "Ensure you check the following things:<br>";
+            if (!hasImport) hint += "- Add <code>import math</code> at the top.<br>";
+            if (!hasRound) hint += "- Create <code>approx_temp = round(reading, 1)</code>.<br>";
+            if (!hasTrunc) hint += "- Create <code>flat_temp = math.trunc(reading)</code>.<br>";
+            displayFeedback('fb1', false, "⚠️ Variable Structure Discrepancy", hint);
+        }
+    }
+
+    function checkProblem2() {
+        var code = document.getElementById('editor2').value;
+        var clean = code.replace(/\s+/g, '');
+        
+        var hasCeil = clean.includes("pods_needed=math.ceil(total_files/pod_capacity)") || 
+                      clean.includes("pods_needed=math.ceil(143/10)") ||
+                      clean.includes("pods_needed=math.ceil(14.3)");
+                      
+        if (hasCeil) {
+            displayFeedback('fb2', true, "🎯 Allocation Verification Passed!", "Excellent job! Using math.ceil() scales 14.3 files dynamically up to 15 pods to preserve the leftover fraction safely.");
+        } else {
+            displayFeedback('fb2', false, "❌ Verification Failure", "Ensure you use the total files expression within the math library ceiling tool: <code>pods_needed = math.ceil(total_files / pod_capacity)</code>");
+        }
+    }
+
+    function checkProblem3() {
+        var code = document.getElementById('editor3').value;
+        var clean = code.replace(/\s+/g, '');
+        
+        var hasImport = code.includes("import random");
+        var hasRandInt = clean.includes("secure_pin=random.randint(1000,9999)");
+        
+        if (hasImport && hasRandInt) {
+            displayFeedback('fb3', true, "🎯 Generator Routine Passed!", "Perfect evaluation! random.randint sets up a completely closed inclusive boundary matching standard design rules.");
+        } else {
+            var hint = "Review the syntax: <br>";
+            if (!hasImport) hint += "- Remember to write <code>import random</code>.<br>";
+            if (!hasRandInt) hint += "- Assign the output using the correct range: <code>secure_pin = random.randint(1000, 9999)</code>.<br>";
+            displayFeedback('fb3', false, "⚠️ Configuration Check Incomplete", hint);
+        }
+    }
+
+    function checkProblem4() {
+        var code = document.getElementById('editor4').value;
+        var clean = code.replace(/\s+/g, '');
+        
+        var hasFloor = clean.includes("base_val=math.floor(raw_weight)") || clean.includes("base_val=math.floor(142.87)");
+        var hasRand = clean.includes("checksum_modifier=random.randint(5,15)");
+        var hasSum = clean.includes("final_manifest_id=base_val+checksum_modifier") || clean.includes("final_manifest_id=checksum_modifier+base_val");
+        
+        if (hasFloor && hasRand && hasSum) {
+            displayFeedback('fb4', true, "🎯 Exam Grade Criteria Achieved!", "Superb problem-solving! You successfully combined math.floor logic alongside inclusive random integer range generation to compile the correct identifier string.");
+        } else {
+            var structuralError = "Review these required steps:<br>";
+            if (!hasFloor) structuralError += "- Define <code>base_val = math.floor(raw_weight)</code>.<br>";
+            if (!hasRand) structuralError += "- Define <code>checksum_modifier = random.randint(5, 15)</code>.<br>";
+            if (!hasSum) structuralError += "- Define your target variable: <code>final_manifest_id = base_val + checksum_modifier</code>.<br>";
+            displayFeedback('fb4', false, "⚠️ Solution Incomplete", structuralError);
+        }
+    }
+</script>
+
+</body>
+</html>
